@@ -8,19 +8,22 @@
 // ============================================================
 
 // ---------- 1. GLOBAL TOAST BİLDİRİM SİSTEMİ ----------
-window.showToast = function(message, type = 'info', duration = 3500) {
+window.showToast = function(message, type = 'info', duration = 3500, announce = true) {
     try {
         let container = document.querySelector('.toast-container');
         if (!container) {
             container = document.createElement('div');
             container.className = 'toast-container';
-            container.setAttribute('aria-live', 'polite');
+            const status = document.createElement('div');
+            status.className = 'visually-hidden';
+            status.setAttribute('role', 'status');
+            container.appendChild(status);
             document.body.appendChild(container);
         }
 
         const toast = document.createElement('div');
         toast.className = `toast ${type}`;
-        toast.setAttribute('role', 'alert');
+        if (announce) container.firstElementChild.textContent = message;
 
         const iconMap = {
             success: '✓',
@@ -30,6 +33,7 @@ window.showToast = function(message, type = 'info', duration = 3500) {
         };
 
         const iconEl = document.createElement('span');
+        iconEl.setAttribute('aria-hidden', 'true');
         iconEl.className = 'toast-icon';
         iconEl.textContent = iconMap[type] || 'ℹ';
 
@@ -135,8 +139,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const statusEl = document.getElementById('form-status');
 
     if (form && statusEl) {
+        let sending = false;
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (sending) return;
 
             const btn = form.querySelector('button[type="submit"]');
             const btnText = btn ? (btn.querySelector('span') || btn) : null;
@@ -153,10 +159,13 @@ document.addEventListener('DOMContentLoaded', () => {
             if (!nameVal || !emailVal || !msgVal) {
                 statusEl.className = 'form-status err';
                 statusEl.textContent = 'Lütfen tüm alanları doldurun.';
-                window.showToast('Lütfen tüm zorunlu alanları doldurun.', 'warning');
+                window.showToast('Lütfen tüm zorunlu alanları doldurun.', 'warning', 3500, false);
                 return;
             }
 
+            const fields = [nameInput, emailInput, msgInput];
+            const submitted = fields.map(field => field.value);
+            sending = true;
             if (btn) btn.disabled = true;
             if (btnText) btnText.textContent = 'Gönderiliyor...';
             statusEl.className = 'form-status';
@@ -170,10 +179,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
 
                 if (res.ok) {
-                    form.reset();
+                    const unchanged = fields.every((field, i) => field.value === submitted[i]);
+                    if (unchanged) form.reset();
                     statusEl.className = 'form-status ok';
                     statusEl.textContent = 'Mesajın başarıyla iletildi. En kısa sürede dönüş yapacağım.';
-                    window.showToast('Mesajınız başarıyla gönderildi!', 'success');
+                    if (!unchanged) statusEl.textContent += ' Sonraki değişikliklerin gönderilmedi ve formda korundu.';
+                    window.showToast('Mesajınız başarıyla gönderildi!', 'success', 3500, false);
                 } else {
                     throw new Error('Sunucu hatası: ' + res.status);
                 }
@@ -185,8 +196,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
                 statusEl.className = 'form-status err';
                 statusEl.innerHTML = `Bağlantı nedeniyle mesaj gönderilemedi. <a href="${mailtoUrl}" class="link-btn" style="text-decoration:underline;">Buraya tıklayarak doğrudan e-posta uygulamanızla gönderin</a>.`;
-                window.showToast('Mesaj gönderilemedi, doğrudan e-posta gönderebilirsiniz.', 'error');
+                window.showToast('Mesaj gönderilemedi, doğrudan e-posta gönderebilirsiniz.', 'error', 3500, false);
             } finally {
+                sending = false;
                 if (btn) btn.disabled = false;
                 if (btnText) btnText.textContent = oldText;
             }

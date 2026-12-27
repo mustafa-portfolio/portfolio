@@ -62,25 +62,26 @@ function el(tag, className, text) {
 // ---------- 1. Şehir Önerileri (Autocomplete) ----------
 let debounceTimer;
 let activeIndex = -1;
+let suggestionVersion = 0;
+let weatherVersion = 0;
 
 function hideSuggestions() {
     if (!suggestionsList || !cityInput) return;
+    clearTimeout(debounceTimer);
+    suggestionVersion++;
+    cityInput.removeAttribute('aria-activedescendant');
     suggestionsList.classList.add('hidden');
     cityInput.setAttribute('aria-expanded', 'false');
     activeIndex = -1;
 }
 
 async function fetchSuggestions(query) {
-    try {
-        const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=tr&format=json`;
-        const res = await fetch(url);
-        if (!res.ok) throw new Error('Arama servisine ulaşılamadı');
-        const data = await res.json();
-        return data.results || [];
-    } catch (err) {
-        console.warn('Geocoding hatası:', err);
-        return [];
-    }
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(query)}&count=5&language=tr&format=json`;
+    const res = await fetch(url);
+    if (!res.ok) throw new Error('Arama servisine ulaşılamadı');
+    const data = await res.json();
+    return data.results || [];
+
 }
 
 function renderSuggestions(cities) {
@@ -91,8 +92,10 @@ function renderSuggestions(cities) {
         return;
     }
 
-    cities.forEach((city) => {
+    cities.forEach((city, index) => {
         const li = document.createElement('li');
+        li.id = 'city-option-' + index;
+        li.setAttribute('aria-selected', 'false');
         li.setAttribute('role', 'option');
         const admin = city.admin1 ? ` (${city.admin1})` : '';
         const country = city.country ? `, ${city.country}` : '';
@@ -106,7 +109,8 @@ function renderSuggestions(cities) {
 
 if (cityInput) {
     cityInput.addEventListener('input', () => {
-        clearTimeout(debounceTimer);
+        hideSuggestions();
+        const version = suggestionVersion;
         const query = cityInput.value.trim();
         if (query.length < 2) {
             hideSuggestions();
@@ -116,7 +120,7 @@ if (cityInput) {
         debounceTimer = setTimeout(async () => {
             try {
                 const results = await fetchSuggestions(query);
-                renderSuggestions(results);
+                if (version === suggestionVersion) renderSuggestions(results);
             } catch (err) {
                 console.error('Öneri hatası:', err);
             }
@@ -142,13 +146,18 @@ if (cityInput) {
                 searchByName();
             }
             return;
-        } else if (e.key === 'Escape') {
+        } else if (e.key === 'Escape' || e.key === 'Tab') {
             hideSuggestions();
             return;
         } else {
             return;
         }
-        items.forEach((li, i) => li.classList.toggle('active', i === activeIndex));
+        items.forEach((li, i) => {
+            li.classList.toggle('active', i === activeIndex);
+            li.setAttribute('aria-selected', String(i === activeIndex));
+        });
+        cityInput.setAttribute('aria-activedescendant', items[activeIndex].id);
+        items[activeIndex].scrollIntoView({ block: 'nearest' });
     });
 }
 
@@ -170,8 +179,9 @@ async function searchByName() {
     if (!cityInput) return;
     const query = cityInput.value.trim();
     if (!query) {
+        weatherVersion++;
         showMessage('Lütfen bir şehir adı yazın.', true);
-        if (window.showToast) window.showToast('Lütfen aranacak şehir adını girin.', 'warning');
+        if (window.showToast) window.showToast('Lütfen aranacak şehir adını girin.', 'warning', 3500, false);
         return;
     }
 
@@ -184,19 +194,23 @@ async function searchByName() {
         return;
     }
 
+    hideSuggestions();
+    const version = ++weatherVersion;
     showMessage('Şehir aranıyor...');
     try {
         const results = await fetchSuggestions(query);
+        if (version !== weatherVersion) return;
         if (!results || results.length === 0) {
             showMessage(`"${query}" bulunamadı. Lütfen yazımı kontrol edip tekrar deneyin.`, true);
-            if (window.showToast) window.showToast(`"${query}" bulunamadı.`, 'error');
+            if (window.showToast) window.showToast(`"${query}" bulunamadı.`, 'error', 3500, false);
             return;
         }
         chooseCity(results[0]);
     } catch (err) {
+        if (version !== weatherVersion) return;
         console.error(err);
         showMessage('Bağlantı hatası. İnternet bağlantınızı kontrol edin.', true);
-        if (window.showToast) window.showToast('Hava durumu araması başarısız oldu.', 'error');
+        if (window.showToast) window.showToast('Hava durumu araması başarısız oldu.', 'error', 3500, false);
     }
 }
 
@@ -207,16 +221,19 @@ if (searchBtn) {
 // ---------- 2. Konumumu Kullan (Geolocation) ----------
 if (geoBtn) {
     geoBtn.addEventListener('click', () => {
+        hideSuggestions();
+        const version = ++weatherVersion;
         if (!navigator.geolocation) {
             showMessage('Tarayıcınız konum özelliğini desteklemiyor.', true);
-            if (window.showToast) window.showToast('Tarayıcınız konum özelliğini desteklemiyor.', 'warning');
+            if (window.showToast) window.showToast('Tarayıcınız konum özelliğini desteklemiyor.', 'warning', 3500, false);
             return;
         }
         showMessage('Mevcut konumunuz alınıyor...');
-        if (window.showToast) window.showToast('Konumunuz tespit ediliyor...', 'info', 2000);
+        if (window.showToast) window.showToast('Konumunuz tespit ediliyor...', 'info', 2000, false);
 
         navigator.geolocation.getCurrentPosition(
             (pos) => {
+                if (version !== weatherVersion) return;
                 const geoCity = {
                     name: 'Mevcut Konumum',
                     country_code: '',
@@ -229,9 +246,10 @@ if (geoBtn) {
                 if (window.showToast) window.showToast('Konumunuz başarıyla alındı!', 'success');
             },
             (err) => {
+                if (version !== weatherVersion) return;
                 console.warn('Konum hatası:', err);
                 showMessage('Konum izni verilmedi veya zaman aşımına uğradı. Şehri arama kutusundan seçebilirsiniz.', true);
-                if (window.showToast) window.showToast('Konum erişimi reddedildi veya zaman aşımına uğradı.', 'warning');
+                if (window.showToast) window.showToast('Konum erişimi reddedildi veya zaman aşımına uğradı.', 'warning', 3500, false);
             },
             { timeout: 10000, enableHighAccuracy: false }
         );
@@ -240,6 +258,7 @@ if (geoBtn) {
 
 // ---------- 3. Hava Durumu Verisi Çekme ----------
 async function getWeather(city) {
+    const version = ++weatherVersion;
     showMessage('Hava durumu yükleniyor...');
 
     const params = new URLSearchParams({
@@ -256,6 +275,7 @@ async function getWeather(city) {
         if (!res.ok) throw new Error('Hava durumu sunucusundan yanıt alınamadı: ' + res.status);
         const data = await res.json();
 
+        if (version !== weatherVersion) return;
         if (!data || !data.current) {
             throw new Error('Eksik hava durumu verisi');
         }
@@ -263,12 +283,15 @@ async function getWeather(city) {
         renderWeather(city, data);
 
         try {
-            localStorage.setItem('lastCity', JSON.stringify(city));
+            if (city.name !== 'Mevcut Konumum') {
+                localStorage.setItem('lastCity', JSON.stringify(city));
+            }
         } catch (e) { /* localStorage engelli ise sorun değil */ }
     } catch (err) {
+        if (version !== weatherVersion) return;
         console.error('Hava durumu verisi çekilemedi:', err);
         showMessage('Hava durumu bilgisi şu an alınamıyor. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.', true);
-        if (window.showToast) window.showToast('Hava durumu verisi alınamadı.', 'error');
+        if (window.showToast) window.showToast('Hava durumu verisi alınamadı.', 'error', 3500, false);
     }
 }
 
@@ -308,6 +331,9 @@ function renderWeather(city, data) {
 
     // 5 Günlük Tahmin
     const forecast = el('div', 'forecast');
+    forecast.tabIndex = 0;
+    forecast.setAttribute('role', 'region');
+    forecast.setAttribute('aria-label', '5 günlük hava tahmini');
     if (data.daily && Array.isArray(data.daily.time)) {
         data.daily.time.forEach((dateStr, i) => {
             const day = el('div', 'day');
@@ -326,10 +352,16 @@ function renderWeather(city, data) {
             const minVal = data.daily.temperature_2m_min && data.daily.temperature_2m_min[i] !== undefined
                 ? `${Math.round(data.daily.temperature_2m_min[i])}°` : '—';
 
+            const weather = describeWeather(code, 1);
+            const icon = el('div', 'd-icon', weather.icon);
+            icon.setAttribute('role', 'img');
+            icon.setAttribute('aria-label', weather.text);
             day.append(
                 el('div', 'd-name', dayName),
-                el('div', 'd-icon', describeWeather(code, 1).icon),
+                icon,
+                el('span', 'visually-hidden', 'En yüksek '),
                 el('div', 'd-max', maxVal),
+                el('span', 'visually-hidden', 'En düşük '),
                 el('div', 'd-min', minVal)
             );
             forecast.appendChild(day);
@@ -344,6 +376,7 @@ function updateActiveQuickCity(cityName) {
     document.querySelectorAll('.quick-city-chip').forEach((chip) => {
         const isActive = chip.dataset.city && cityName && chip.dataset.city.toLowerCase() === cityName.toLowerCase();
         chip.classList.toggle('active', !!isActive);
+        chip.setAttribute('aria-pressed', String(!!isActive));
     });
 }
 
@@ -372,7 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let startCity = DEFAULT_CITY;
     try {
         const saved = JSON.parse(localStorage.getItem('lastCity'));
-        if (saved && typeof saved.latitude === 'number' && typeof saved.longitude === 'number') {
+        if (saved && saved.name !== 'Mevcut Konumum' && typeof saved.latitude === 'number' && typeof saved.longitude === 'number') {
             startCity = saved;
         }
     } catch (e) {

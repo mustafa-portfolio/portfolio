@@ -91,7 +91,9 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    function deleteTodo(id) {
+    function deleteTodo(task) {
+        if (!window.confirm(`“${task.text}” görevi silinsin mi?`)) return;
+        const id = task.id;
         todos = todos.filter((t) => t.id !== id);
         save();
         render();
@@ -101,7 +103,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function updateTodoText(id, newText) {
         const trimmed = newText.trim();
         if (!trimmed) {
-            deleteTodo(id);
+            render();
+            window.showToast?.('Görev boş bırakılamaz. Önceki metin korundu.', 'warning');
             return;
         }
         todos = todos.map((t) => (t.id === id ? { ...t, text: trimmed } : t));
@@ -117,6 +120,9 @@ document.addEventListener('DOMContentLoaded', () => {
             filter === 'all' ? true : filter === 'active' ? !t.done : t.done
         );
 
+        const focused = document.activeElement;
+        const row = focused.closest('.todo-item');
+        const rowIndex = [...listEl.children].indexOf(row);
         listEl.innerHTML = '';
 
         visible.forEach((t) => {
@@ -125,6 +131,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // Checkbox
             const check = document.createElement('input');
+            const target = document.createElement('label');
+            target.className = 'todo-check';
+            target.append(check);
             check.type = 'checkbox';
             check.checked = t.done;
             check.setAttribute('aria-label', `"${t.text}" görevini tamamla`);
@@ -138,7 +147,12 @@ document.addEventListener('DOMContentLoaded', () => {
                 editInput.value = t.text;
                 editInput.maxLength = 120;
 
-                const finishEdit = () => updateTodoText(t.id, editInput.value);
+                editInput.setAttribute('aria-label', 'Görev metni');
+                const finishEdit = () => {
+                    if (editingId !== t.id) return;
+                    editingId = null;
+                    updateTodoText(t.id, editInput.value);
+                };
 
                 editInput.addEventListener('keydown', (e) => {
                     if (e.key === 'Enter') finishEdit();
@@ -149,9 +163,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
                 editInput.addEventListener('blur', finishEdit);
 
-                li.append(check, editInput);
+                li.append(target, editInput);
                 listEl.appendChild(li);
-                setTimeout(() => editInput.focus(), 10);
+                editInput.focus();
                 return;
             }
 
@@ -184,12 +198,19 @@ document.addEventListener('DOMContentLoaded', () => {
             delBtn.className = 'todo-del';
             delBtn.textContent = 'Sil';
             delBtn.setAttribute('aria-label', `"${t.text}" görevini sil`);
-            delBtn.addEventListener('click', () => deleteTodo(t.id));
+            delBtn.addEventListener('click', () => deleteTodo(t));
 
             actionsGroup.append(editBtn, delBtn);
-            li.append(check, textSpan, actionsGroup);
+            li.append(target, textSpan, actionsGroup);
             listEl.appendChild(li);
         });
+
+        if (rowIndex >= 0 && editingId === null) {
+            const next = listEl.children[Math.min(rowIndex, visible.length - 1)];
+            const selector = focused.matches('.edit-input') ? '.todo-edit-btn' :
+                focused.matches('.todo-del') ? '.todo-del' : 'input';
+            (next?.querySelector(selector) || input).focus();
+        }
 
         // Boş durum mesajı
         if (visible.length === 0) {
@@ -233,10 +254,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     clearBtn.addEventListener('click', () => {
         const doneCount = todos.filter((t) => t.done).length;
-        if (doneCount === 0) return;
+        if (!doneCount || !window.confirm(`${doneCount} tamamlanmış görev silinsin mi?`)) return;
         todos = todos.filter((t) => !t.done);
         save();
         render();
+        (listEl.querySelector('input') || input).focus();
         if (window.showToast) {
             window.showToast(`${doneCount} tamamlanmış görev temizlendi.`, 'info');
         }

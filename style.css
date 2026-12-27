@@ -515,6 +515,7 @@ html.dark-mode .filter-btn[aria-pressed="true"] { color: #0a1030; }
 
 .todo-list { list-style: none; border-top: 1px solid var(--line); }
 .todo-item { display: flex; align-items: center; gap: 12px; padding: 13px 4px; border-bottom: 1px solid var(--line); }
+.todo-check { display: grid; place-items: center; flex: 0 0 44px; height: 44px; margin: -2px -8px; cursor: pointer; }
 .todo-item input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--brand); flex-shrink: 0; cursor: pointer; }
 .todo-item .text { flex: 1; word-break: break-word; }
 .todo-item.done .text { text-decoration: line-through; color: var(--muted); }
