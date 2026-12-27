@@ -78,7 +78,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function syncThemeButton() {
         if (!themeToggle) return;
         const isDark = root.classList.contains('dark-mode');
-        themeToggle.setAttribute('aria-pressed', String(isDark));
         themeToggle.setAttribute('aria-label', isDark ? 'Gündüz temasına geç' : 'Gece temasına geç');
         themeToggle.title = isDark ? 'Gündüz temasına geç' : 'Gece temasına geç';
     }
@@ -118,14 +117,48 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape') closeMenu();
+            if (e.key === 'Escape' && navMenu.classList.contains('open')) {
+                closeMenu();
+                navToggle.focus();
+            }
         });
+
+        document.addEventListener('focusin', (e) => {
+            if (!navMenu.contains(e.target) && e.target !== navToggle) closeMenu();
+        });
+        window.matchMedia('(max-width: 800px)').addEventListener('change', closeMenu);
 
         document.addEventListener('click', (e) => {
             if (!navMenu.contains(e.target) && !navToggle.contains(e.target)) {
                 closeMenu();
             }
         });
+    }
+
+    const projects = document.getElementById('projeler');
+    if (projects && navMenu) {
+        const projectLink = navMenu.querySelector('a[href="#projeler"]');
+        const homeLink = navMenu.querySelector('a[href="index.html"]');
+        let current;
+        let frame;
+        function syncSection() {
+            frame = null;
+            const bounds = projects.getBoundingClientRect();
+            const active = bounds.top <= 110 && bounds.bottom > 110 ? projectLink : homeLink;
+            if (current === active) return;
+            current = active;
+            for (const link of [homeLink, projectLink]) {
+                link.classList.toggle('active', link === active);
+                if (link === active) link.setAttribute('aria-current', link === projectLink ? 'location' : 'page');
+                else link.removeAttribute('aria-current');
+            }
+        }
+        function scheduleSync() {
+            if (!frame) frame = requestAnimationFrame(syncSection);
+        }
+        window.addEventListener('scroll', scheduleSync, { passive: true });
+        window.addEventListener('resize', scheduleSync);
+        syncSection();
     }
 
     // ---------- 4. ALT BİLGİ DİNAMİK YILI ----------

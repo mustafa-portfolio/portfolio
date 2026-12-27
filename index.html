@@ -6,16 +6,14 @@
     <title>Muhammed Mustafa Köse | Bilgisayar Mühendisliği Öğrencisi</title>
     <meta name="description" content="Muhammed Mustafa Köse: Ankara Bilim Üniversitesi Bilgisayar Mühendisliği öğrencisi. Projeler, özgeçmiş ve iletişim bilgileri.">
     <meta name="author" content="Muhammed Mustafa Köse">
-    <meta name="theme-color" content="#0a1030">
+    <meta name="theme-color" content="#16191b">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Muhammed Mustafa Köse | Bilgisayar Mühendisliği Öğrencisi">
     <meta property="og:description" content="Muhammed Mustafa Köse: Ankara Bilim Üniversitesi Bilgisayar Mühendisliği öğrencisi. Projeler, özgeçmiş ve iletişim bilgileri.">
     <meta property="og:locale" content="tr_TR">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/aksam.svg">
     <link rel="stylesheet" href="style.css">
 
     <!-- Gece modu kaydını sayfa çizilmeden uygular (RULES.md gereği varsayılan dark mode) -->
@@ -26,8 +24,7 @@
 
     <header class="site-header">
         <nav class="nav" aria-label="Ana menü">
-            <a class="brand" href="index.html" aria-label="Ana sayfa">
-                <span class="brand-mark" aria-hidden="true">MMK</span>
+            <a class="brand" href="index.html" aria-label="Mustafa Köse, ana sayfa">
                 <span>Mustafa Köse</span>
             </a>
             <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menüyü aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -37,53 +34,123 @@
                 <li><a class="nav-link" href="hakkimda.html">Hakkımda</a></li>
                 <li><a class="nav-link" href="cv.html">Özgeçmiş</a></li>
                 <li><a class="nav-link" href="iletisim.html">İletişim</a></li>
-                <li>
-                    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Gece temasına geç" title="Gece temasına geç">
-                        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-                    </button>
-                </li>
             </ul>
+            <button id="theme-toggle" class="icon-btn" type="button" aria-label="Gece temasına geç" title="Gece temasına geç">
+                <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </button>
         </nav>
     </header>
 
     <main id="icerik">
         <section class="hero">
             <div class="wrap hero-inner">
-                <div>
-                    <p class="hero-role">Ankara Bilim Üniversitesi, Bilgisayar Mühendisliği</p>
-                    <h1>Muhammed Mustafa Köse</h1>
-                    <p class="hero-lead">Yazılımı sıfırdan, küçük projeler yaparak öğreniyorum. En çok siber güvenlik ve elektronik ilgimi çekiyor.</p>
-                    <div class="btn-row">
-                        <a class="btn btn-light" href="#projeler">Projelere bak</a>
-                        <a class="btn btn-outline-light" href="Muhammed_Mustafa_Kose_CV.pdf" download>Özgeçmişi indir (PDF)</a>
-                    </div>
-                    <ul class="hero-links">
-                        <li><a href="https://github.com/mustafa-portfolio" target="_blank" rel="noopener">GitHub</a></li>
-                        <li><a href="https://www.linkedin.com/in/muhammed-mustafa-k%C3%B6se-247774420" target="_blank" rel="noopener">LinkedIn</a></li>
-                        <li><a href="mailto:mmustafakose53@gmail.com">E-posta</a></li>
-                    </ul>
+                <h1>Muhammed <span>Mustafa Köse</span></h1>
+                <p class="hero-role">Bilgisayar Mühendisliği Öğrencisi <span>Ankara Bilim Üniversitesi</span></p>
+                <p class="hero-lead">Yazılımı sıfırdan, küçük projeler yaparak öğreniyorum. En çok siber güvenlik ve elektronik ilgimi çekiyor.</p>
+                <div class="btn-row">
+                    <a class="btn btn-light" href="#projeler">Projelere bak<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7"/></svg></a>
+                    <a class="btn btn-outline-light" href="Muhammed_Mustafa_Kose_CV.pdf" download>Özgeçmişi indir (PDF)<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
                 </div>
-                <div class="editor" role="img" aria-label="Kısa profil özeti: Ankara Bilim Üniversitesi Bilgisayar Mühendisliği, tahmini mezuniyet 2031, yüzde yüz burslu; Python, HTML5, CSS ve JavaScript öğreniyor.">
-                    <div class="editor-bar"><i></i><i></i><i></i><span>mustafa.js</span></div>
-                    <pre aria-hidden="true"><span class="ln" style="--i:0"><span class="k">const</span> <span class="p">mustafa</span> = {</span><span class="ln" style="--i:1">  <span class="p">ad</span>: <span class="s">"Muhammed Mustafa Köse"</span>,</span><span class="ln" style="--i:2">  <span class="p">okul</span>: <span class="s">"Ankara Bilim Üniversitesi"</span>,</span><span class="ln" style="--i:3">  <span class="p">bölüm</span>: <span class="s">"Bilgisayar Mühendisliği"</span>,</span><span class="ln" style="--i:4">  <span class="p">mezuniyet</span>: <span class="n">2031</span>,</span><span class="ln" style="--i:5">  <span class="p">burs</span>: <span class="s">"%100"</span>,</span><span class="ln" style="--i:6">  <span class="p">öğreniyor</span>: [<span class="s">"Python"</span>, <span class="s">"HTML5"</span>, <span class="s">"CSS"</span>, <span class="s">"JavaScript"</span>],</span><span class="ln" style="--i:7">  <span class="p">ilgi</span>: [<span class="s">"siber güvenlik"</span>, <span class="s">"elektronik"</span>],</span><span class="ln" style="--i:8">  <span class="p">ingilizce</span>: <span class="s">"B1"</span>,</span><span class="ln" style="--i:9">  <span class="p">hedef</span>: <span class="s">"yazılımı derinlemesine öğrenmek"</span>,</span><span class="ln" style="--i:10">};<span class="caret"></span></span></pre>
+                <ul class="hero-links">
+                    <li><a href="https://github.com/mustafa-portfolio" target="_blank" rel="noopener">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/muhammed-mustafa-k%C3%B6se-247774420" target="_blank" rel="noopener">LinkedIn</a></li>
+                    <li><a href="mailto:mmustafakose53@gmail.com">E-posta</a></li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section" id="projeler" aria-labelledby="projects-heading">
+            <div class="wrap">
+                <div class="section-head">
+                    <h2 id="projects-heading">Projelerim</h2>
+                    <p>Öğrendiklerimi denediğim küçük ama çalışan projeler. Her birinin kodunu da inceleyebilirsin.</p>
                 </div>
+                <ol class="projects">
+                    <li class="project">
+                        <div class="project-meta focus">
+                            <span class="status">Yayında</span>
+                        </div>
+                        <div>
+                            <h3>Vibe Pomodoro & Günlük Görev Takipçisi</h3>
+                            <p>Derin odaklanma (Deep Work) seansları için karanlık temalı Pomodoro zamanlayıcı, Web Audio API ile doğal akustik ses sentezleme ve LocalStorage destekli görev takipçisi.</p>
+                            <ul class="chips">
+                                <li class="chip">JavaScript</li>
+                                <li class="chip">Web Audio API</li>
+                                <li class="chip">LocalStorage</li>
+                                <li class="chip">Tailwind CSS</li>
+                            </ul>
+                        </div>
+                        <div class="project-actions">
+                            <a class="btn btn-primary" href="https://mustafa-portfolio.github.io/vibe-pomodoro/" target="_blank" rel="noopener">Canlı demo</a>
+                            <a class="btn btn-ghost" href="https://github.com/mustafa-portfolio/vibe-pomodoro" target="_blank" rel="noopener">GitHub'da aç</a>
+                        </div>
+                    </li>
+                    <li class="project">
+                        <div class="project-meta weather">
+                            <span class="status">Yayında</span>
+                        </div>
+                        <div>
+                            <h3>Hava Durumu Uygulaması</h3>
+                            <p>Şehir arama önerileri, canlı sıcaklık, nem ve rüzgar bilgisi ile 5 günlük tahmin. Veriler Open-Meteo API'sinden geliyor.</p>
+                            <ul class="chips"><li class="chip">JavaScript</li><li class="chip">API</li><li class="chip">HTML/CSS</li></ul>
+                        </div>
+                        <div class="project-actions">
+                            <a class="btn btn-primary" href="havadurumu.html">Canlı demo</a>
+                            <a class="btn btn-ghost" href="kodlar.html#hava">Kodları gör</a>
+                        </div>
+                    </li>
+                    <li class="project">
+                        <div class="project-meta tasks">
+                            <span class="status">Yayında</span>
+                        </div>
+                        <div>
+                            <h3>Yapılacaklar Listesi</h3>
+                            <p>Görev ekle, tamamla, sil ve filtrele. Görevler tarayıcıda saklanır; sayfayı kapatsan da kaybolmaz.</p>
+                            <ul class="chips"><li class="chip">JavaScript</li><li class="chip">localStorage</li></ul>
+                        </div>
+                        <div class="project-actions">
+                            <a class="btn btn-primary" href="gorevler.html">Canlı demo</a>
+                            <a class="btn btn-ghost" href="kodlar.html#todo">Kodları gör</a>
+                        </div>
+                    </li>
+                    <li class="project">
+                        <div class="project-meta site">
+                            <span class="status">Yayında</span>
+                        </div>
+                        <div>
+                            <h3>Kişisel Site</h3>
+                            <p>Şu an gezdiğin site: gece modu, mobil menü, iletişim formu ve özgeçmiş sayfası olan çok sayfalı bir portfolyo.</p>
+                            <ul class="chips"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li></ul>
+                        </div>
+                        <div class="project-actions">
+                            <a class="btn btn-primary" href="kodlar.html#site">Kodları gör</a>
+                            <a class="btn btn-ghost" href="https://github.com/mustafa-portfolio/portfolio" target="_blank" rel="noopener">GitHub'da aç</a>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </section>
 
         <section class="section-tight">
-            <div class="wrap now">
-                <div>
-                    <h3>Okulum</h3>
-                    <p>Ankara Bilim Üniversitesi'nde %100 burslu okuyorum. Bu yıl İngilizce hazırlıkla başlıyorum, tahmini mezuniyet 2031.</p>
+            <div class="wrap profile">
+                <div class="now">
+                    <div>
+                        <h2>Okulum</h2>
+                        <p>Ankara Bilim Üniversitesi'nde %100 burslu okuyorum. Bu yıl İngilizce hazırlıkla başlıyorum, tahmini mezuniyet 2031.</p>
+                    </div>
+                    <div>
+                        <h2>Öğrendiklerim</h2>
+                        <p>Python, HTML5, CSS ve JavaScript. Öğrendiğim her şeyi küçük bir projeye dönüştürmeye çalışıyorum.</p>
+                    </div>
+                    <div>
+                        <h2>Merak ettiklerim</h2>
+                        <p>Siber güvenlik ve elektronik. Bir cihazı açıp nasıl çalıştığına bakmayı severim.</p>
+                    </div>
                 </div>
-                <div>
-                    <h3>Öğrendiklerim</h3>
-                    <p>Python, HTML5, CSS ve JavaScript. Öğrendiğim her şeyi küçük bir projeye dönüştürmeye çalışıyorum.</p>
-                </div>
-                <div>
-                    <h3>Merak ettiklerim</h3>
-                    <p>Siber güvenlik ve elektronik. Bir cihazı açıp nasıl çalıştığına bakmayı severim.</p>
+                <div class="editor" role="img" aria-label="Kısa profil özeti: Ankara Bilim Üniversitesi Bilgisayar Mühendisliği, tahmini mezuniyet 2031, yüzde yüz burslu; Python, HTML5, CSS ve JavaScript öğreniyor.">
+                    <div class="editor-bar"><i></i><i></i><i></i><span>mustafa.js</span></div>
+                    <pre aria-hidden="true"><span class="ln" style="--i:0"><span class="k">const</span> <span class="p">mustafa</span> = {</span><span class="ln" style="--i:1">  <span class="p">ad</span>: <span class="s">"Muhammed Mustafa Köse"</span>,</span><span class="ln" style="--i:2">  <span class="p">okul</span>: <span class="s">"Ankara Bilim Üniversitesi"</span>,</span><span class="ln" style="--i:3">  <span class="p">bölüm</span>: <span class="s">"Bilgisayar Mühendisliği"</span>,</span><span class="ln" style="--i:4">  <span class="p">mezuniyet</span>: <span class="n">2031</span>,</span><span class="ln" style="--i:5">  <span class="p">burs</span>: <span class="s">"%100"</span>,</span><span class="ln" style="--i:6">  <span class="p">öğreniyor</span>: [<span class="s">"Python"</span>, <span class="s">"HTML5"</span>, <span class="s">"CSS"</span>, <span class="s">"JavaScript"</span>],</span><span class="ln" style="--i:7">  <span class="p">ilgi</span>: [<span class="s">"siber güvenlik"</span>, <span class="s">"elektronik"</span>],</span><span class="ln" style="--i:8">  <span class="p">ingilizce</span>: <span class="s">"B1"</span>,</span><span class="ln" style="--i:9">  <span class="p">hedef</span>: <span class="s">"yazılımı derinlemesine öğrenmek"</span>,</span><span class="ln" style="--i:10">};<span class="caret"></span></span></pre>
                 </div>
             </div>
         </section>
@@ -114,78 +181,6 @@
                         </ul>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <section class="section" id="projeler">
-            <div class="wrap">
-                <div class="section-head">
-                    <h2>Projelerim</h2>
-                    <p>Öğrendiklerimi denediğim küçük ama çalışan projeler. Her birinin kodunu da inceleyebilirsin.</p>
-                </div>
-                <ol class="projects">
-                    <li class="project">
-                        <div class="project-meta">
-                            <span class="status">Yayında</span>
-                        </div>
-                        <div>
-                            <h3>Vibe Pomodoro & Günlük Görev Takipçisi</h3>
-                            <p>Derin odaklanma (Deep Work) seansları için karanlık temalı Pomodoro zamanlayıcı, Web Audio API ile doğal akustik ses sentezleme ve LocalStorage destekli görev takipçisi.</p>
-                            <ul class="chips">
-                                <li class="chip">JavaScript</li>
-                                <li class="chip">Web Audio API</li>
-                                <li class="chip">LocalStorage</li>
-                                <li class="chip">Tailwind CSS</li>
-                            </ul>
-                        </div>
-                        <div class="project-actions">
-                            <a class="btn btn-primary" href="https://mustafa-portfolio.github.io/vibe-pomodoro/" target="_blank" rel="noopener">Canlı demo</a>
-                            <a class="btn btn-ghost" href="https://github.com/mustafa-portfolio/vibe-pomodoro" target="_blank" rel="noopener">GitHub'da aç</a>
-                        </div>
-                    </li>
-                    <li class="project">
-                        <div class="project-meta">
-                            <span class="status">Yayında</span>
-                        </div>
-                        <div>
-                            <h3>Hava Durumu Uygulaması</h3>
-                            <p>Şehir arama önerileri, canlı sıcaklık, nem ve rüzgar bilgisi ile 5 günlük tahmin. Veriler Open-Meteo API'sinden geliyor.</p>
-                            <ul class="chips"><li class="chip">JavaScript</li><li class="chip">API</li><li class="chip">HTML/CSS</li></ul>
-                        </div>
-                        <div class="project-actions">
-                            <a class="btn btn-primary" href="havadurumu.html">Canlı demo</a>
-                            <a class="btn btn-ghost" href="kodlar.html#hava">Kodları gör</a>
-                        </div>
-                    </li>
-                    <li class="project">
-                        <div class="project-meta">
-                            <span class="status">Yayında</span>
-                        </div>
-                        <div>
-                            <h3>Yapılacaklar Listesi</h3>
-                            <p>Görev ekle, tamamla, sil ve filtrele. Görevler tarayıcıda saklanır; sayfayı kapatsan da kaybolmaz.</p>
-                            <ul class="chips"><li class="chip">JavaScript</li><li class="chip">localStorage</li></ul>
-                        </div>
-                        <div class="project-actions">
-                            <a class="btn btn-primary" href="gorevler.html">Canlı demo</a>
-                            <a class="btn btn-ghost" href="kodlar.html#todo">Kodları gör</a>
-                        </div>
-                    </li>
-                    <li class="project">
-                        <div class="project-meta">
-                            <span class="status">Yayında</span>
-                        </div>
-                        <div>
-                            <h3>Kişisel Site</h3>
-                            <p>Şu an gezdiğin site: gece modu, mobil menü, iletişim formu ve özgeçmiş sayfası olan çok sayfalı bir portfolyo.</p>
-                            <ul class="chips"><li class="chip">HTML</li><li class="chip">CSS</li><li class="chip">JavaScript</li></ul>
-                        </div>
-                        <div class="project-actions">
-                            <a class="btn btn-primary" href="kodlar.html#site">Kodları gör</a>
-                            <a class="btn btn-ghost" href="https://github.com/mustafa-portfolio/portfolio" target="_blank" rel="noopener">GitHub'da aç</a>
-                        </div>
-                    </li>
-                </ol>
             </div>
         </section>
 

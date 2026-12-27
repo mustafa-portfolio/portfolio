@@ -6,16 +6,13 @@
     <title>Hava Durumu Uygulaması | Muhammed Mustafa Köse</title>
     <meta name="description" content="Open-Meteo API ile çalışan hava durumu uygulaması: şehir arama, canlı sıcaklık ve 5 günlük tahmin.">
     <meta name="author" content="Muhammed Mustafa Köse">
-    <meta name="theme-color" content="#0a1030">
+    <meta name="theme-color" content="#16191b">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Hava Durumu Uygulaması | Muhammed Mustafa Köse">
     <meta property="og:description" content="Open-Meteo API ile çalışan hava durumu uygulaması: şehir arama, canlı sıcaklık ve 5 günlük tahmin.">
     <meta property="og:locale" content="tr_TR">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 
     <!-- Gece modu kaydını sayfa çizilmeden uygular (RULES.md gereği varsayılan dark mode) -->
@@ -26,8 +23,7 @@
 
     <header class="site-header">
         <nav class="nav" aria-label="Ana menü">
-            <a class="brand" href="index.html" aria-label="Ana sayfa">
-                <span class="brand-mark" aria-hidden="true">MMK</span>
+            <a class="brand" href="index.html" aria-label="Mustafa Köse, ana sayfa">
                 <span>Mustafa Köse</span>
             </a>
             <button class="icon-btn nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="Menüyü aç"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -37,13 +33,11 @@
                 <li><a class="nav-link" href="hakkimda.html">Hakkımda</a></li>
                 <li><a class="nav-link" href="cv.html">Özgeçmiş</a></li>
                 <li><a class="nav-link" href="iletisim.html">İletişim</a></li>
-                <li>
-                    <button id="theme-toggle" class="icon-btn" type="button" aria-label="Gece temasına geç" title="Gece temasına geç">
-                        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
-                    </button>
-                </li>
             </ul>
+            <button id="theme-toggle" class="icon-btn" type="button" aria-label="Gece temasına geç" title="Gece temasına geç">
+                <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </button>
         </nav>
     </header>
 
@@ -57,19 +51,19 @@
                     <div class="search-wrap">
                         <div class="search-row">
                             <input type="text" id="city-input" placeholder="Şehir adı (örn. Ankara)" autocomplete="off"
-                                   role="combobox" aria-expanded="false" aria-controls="suggestions-list" aria-label="Şehir adı">
+                                   role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="suggestions-list" aria-label="Şehir adı">
                             <button id="search-btn" class="btn btn-primary" type="button">Ara</button>
                             <button id="geo-btn" class="btn btn-ghost" type="button" title="Konumumu kullan">Konumum</button>
                         </div>
                         <ul id="suggestions-list" class="suggestions hidden" role="listbox" aria-label="Şehir önerileri"></ul>
-                        <div class="quick-cities" role="group" aria-label="Hızlı şehir seçimi">
-                            <button type="button" class="quick-city-chip active" data-city="Ankara" data-lat="39.9334" data-lon="32.8597">Ankara</button>
-                            <button type="button" class="quick-city-chip" data-city="İstanbul" data-lat="41.0082" data-lon="28.9784">İstanbul</button>
-                            <button type="button" class="quick-city-chip" data-city="İzmir" data-lat="38.4192" data-lon="27.1287">İzmir</button>
-                            <button type="button" class="quick-city-chip" data-city="Bursa" data-lat="40.1885" data-lon="29.0610">Bursa</button>
-                            <button type="button" class="quick-city-chip" data-city="Antalya" data-lat="36.8969" data-lon="30.7133">Antalya</button>
-                            <button type="button" class="quick-city-chip" data-city="Trabzon" data-lat="41.0015" data-lon="39.7178">Trabzon</button>
-                        </div>
+                    </div>
+                    <div class="quick-cities" role="group" aria-label="Hızlı şehir seçimi">
+                        <button type="button" class="quick-city-chip active" data-city="Ankara" data-lat="39.9334" data-lon="32.8597">Ankara</button>
+                        <button type="button" class="quick-city-chip" data-city="İstanbul" data-lat="41.0082" data-lon="28.9784">İstanbul</button>
+                        <button type="button" class="quick-city-chip" data-city="İzmir" data-lat="38.4192" data-lon="27.1287">İzmir</button>
+                        <button type="button" class="quick-city-chip" data-city="Bursa" data-lat="40.1885" data-lon="29.0610">Bursa</button>
+                        <button type="button" class="quick-city-chip" data-city="Antalya" data-lat="36.8969" data-lon="30.7133">Antalya</button>
+                        <button type="button" class="quick-city-chip" data-city="Trabzon" data-lat="41.0015" data-lon="39.7178">Trabzon</button>
                     </div>
 
                     <div id="weather-result" aria-live="polite">

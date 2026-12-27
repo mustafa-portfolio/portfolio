@@ -56,7 +56,7 @@ const demoLink = document.getElementById('demo-link');
 const noteEl = document.getElementById('code-note');
 
 let currentProject = 'hava';
-let currentFile = 0;
+let selection = 0;
 let currentText = '';
 const cache = {};
 
@@ -72,7 +72,6 @@ Object.entries(PROJECTS).forEach(([key, p]) => {
 
 function selectProject(key) {
     currentProject = key;
-    currentFile = 0;
     history.replaceState(null, '', `#${key}`);
 
     const p = PROJECTS[key];
@@ -90,6 +89,8 @@ function selectProject(key) {
         t.type = 'button';
         t.className = 'tab-btn';
         t.setAttribute('role', 'tab');
+        t.id = 'source-tab-' + i;
+        t.setAttribute('aria-controls', 'source-panel');
         t.textContent = f.name;
         t.addEventListener('click', () => selectFile(i));
         tabsEl.appendChild(t);
@@ -98,11 +99,32 @@ function selectProject(key) {
     selectFile(0);
 }
 
+tabsEl.addEventListener('keydown', (event) => {
+    const tabs = [...tabsEl.children];
+    const index = tabs.indexOf(event.target);
+    const next = {
+        ArrowRight: (index + 1) % tabs.length,
+        ArrowLeft: (index + tabs.length - 1) % tabs.length,
+        Home: 0,
+        End: tabs.length - 1
+    }[event.key];
+    if (!Number.isInteger(next)) return;
+    event.preventDefault();
+    tabs[next].focus();
+    selectFile(next);
+});
+
 async function selectFile(i) {
-    currentFile = i;
-    tabsEl.querySelectorAll('.tab-btn').forEach((t, idx) =>
-        t.setAttribute('aria-selected', String(idx === i))
-    );
+    const request = ++selection;
+    currentText = '';
+    copyBtn.disabled = true;
+    copyBtn.textContent = 'Kodu kopyala';
+    codeEl.parentElement.scrollTo(0, 0);
+    tabsEl.querySelectorAll('.tab-btn').forEach((t, idx) => {
+        t.tabIndex = idx === i ? 0 : -1;
+        t.setAttribute('aria-selected', String(idx === i));
+        if (idx === i) document.getElementById('source-panel').setAttribute('aria-labelledby', t.id);
+    });
 
     const file = PROJECTS[currentProject].files[i];
     noteEl.textContent = '';
@@ -114,10 +136,13 @@ async function selectFile(i) {
             if (!res.ok) throw new Error('Dosya okunamadı');
             cache[file.path] = await res.text();
         }
+        if (request !== selection) return;
+        copyBtn.disabled = false;
         currentText = cache[file.path];
         codeEl.textContent = currentText;
         noteEl.textContent = `${file.name} · ${currentText.split('\n').length} satır`;
     } catch (err) {
+        if (request !== selection) return;
         currentText = '';
         codeEl.textContent = '// Dosya okunamadı.';
         noteEl.innerHTML = '';
@@ -146,4 +171,4 @@ copyBtn.addEventListener('click', async () => {
 
 // Adres çubuğundaki #todo gibi bir değerle doğrudan proje açılabilsin
 const fromHash = location.hash.replace('#', '');
-selectProject(PROJECTS[fromHash] ? fromHash : 'hava');
+selectProject(Object.hasOwn(PROJECTS, fromHash) ? fromHash : 'hava');
