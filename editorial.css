@@ -68,7 +68,7 @@ h2 { font-size:clamp(40px,4.5vw,74px) }
 .nova img { width:26%; border-radius:12% / 6%; border:3px solid #41434f; transform:rotate(-10deg) translateY(8%) }
 .nova img+img { transform:rotate(-10deg) translateY(-8%) }
 .nova:hover img { transform:rotate(-4deg) scale(1.07) }
-.vibe { background:#aabefc; perspective:900px }
+.vibe { background:#a5dfca; perspective:900px }
 .vibe img { width:83%; transform:rotateY(-12deg) rotateX(7deg) rotate(-4deg); border-radius:8px }
 .vibe:hover img { transform:scale(1.06) }
 h3 { font-size:clamp(25px,2.5vw,42px); margin:32px 0 16px }
